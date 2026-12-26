@@ -8043,3 +8043,40 @@ Wi-Fi sign-ins are unencrypted. Only use a network you trust.	La connexion via W
 ScreenScraper is off.	ScreenScraper est désactivé.
 ScreenScraper is off. To turn it on, open {s} on your handheld.	ScreenScraper est désactivé. Pour l’activer, va dans {s} sur ta console.
 Another sign-in is in progress.	Une autre connexion est en cours.
+Video club	Vidéoclub
+Rentals	Locations
+Rent games from a rotating shelf	Loue des jeux dans une sélection tournante
+My rentals	Mes locations
+Rental shelf	Rayon des jeux
+Return history	Retours
+Rental rules	Règles de location
+Offers per system	Offres par console
+Active rentals	Locations en cours
+Rentals per visit	Locations par visite
+Days per cycle	Jours par cycle
+Same genre per system	Même genre par console
+Same series per system	Même série par console
+Cycles after dropping	Cycles après abandon
+Abandoned	Abandonné
+Unfinished	Inachevé
+Cannot read rental records. Check the card.	Lecture des locations impossible. Vérifie la carte.
+Cannot save rentals. Check the card.	Enregistrement impossible. Vérifie la carte.
+New rental shelf	Nouveau rayon
+Visit limit reached	Limite de visite atteinte
+Return a game first	Rends un jeu avant
+Unavailable	Indisponible
+Added to my rentals	Jeu loué
+Game returned	Jeu rendu
+Rules saved	Règles enregistrées
+Return game	Rendre
+Next rotation in {n} days	Rotation dans {n} jours
+Next rotation tomorrow	Rotation demain
+Active rentals: {n}/{n2}	Locations en cours : {n}/{n2}
+This visit: {n}/{n2}	Cette visite : {n}/{n2}
+Rent	Louer
+Toggle replay	Reproposer
+Newest first	Plus récents en tête
+Replay enabled	Peut revenir
+No active rentals	Aucune location
+No returns yet	Aucun retour
+No games available this cycle	Aucun jeu ce cycle

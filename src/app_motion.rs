@@ -327,6 +327,7 @@ impl App {
                 C::Name(_) => Page::Curator(4, over + 1),
                 // History over the Curator list; its review one deeper; back from a card they come in from the left.
                 C::History(_) => Page::Curator(5, over),
+                C::Rentals(_) => Page::Curator(7, over),
                 C::Review(_) => Page::Curator(6, over + 1),
             });
         }

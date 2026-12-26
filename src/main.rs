@@ -157,6 +157,7 @@ mod app_ports;
 mod app_port_perf;
 /// Curator (docs/CURATOR.md): the index thread, Home's Curator rows, the Lens, Echoes, Versions, stickers.
 mod app_curator;
+mod app_rentals;
 /// Play history (docs/HISTORY.md): the log's writer and migration, the History and Year in review pages.
 mod app_history;
 /// Your year on pocket-ui: the Stage of the review's cards, the posters, the Home row in its window (`app_year`).
@@ -3205,7 +3206,7 @@ impl App {
                 self.rebuild();
             }
             Some(Item::Streaming) => self.start_streaming(),
-            Some(item @ (Item::Curator | Item::Lens | Item::SmartShelf(_) | Item::Sticker(_) | Item::History | Item::Review(_) | Item::Rediscover | Item::MysteryBox)) => self.curator_activate(item),
+            Some(item @ (Item::Curator | Item::Lens | Item::SmartShelf(_) | Item::Sticker(_) | Item::History | Item::Review(_) | Item::Rediscover | Item::Rentals | Item::MysteryBox)) => self.curator_activate(item),
             Some(Item::Search) => self.open_search(),
             Some(Item::JustPlay) => self.curator_just_play(),
             Some(Item::Crate) => {
@@ -5461,7 +5462,7 @@ impl App {
             Item::Recent(i) => self.recents.list.get(i).map(|r| (r.system.clone(), r.path.clone())),
             Item::Game(s, g) => Some((self.systems[s].name.clone(), self.systems[s].games[g].path.clone())),
             Item::OffShelf(s, g) => self.off_shelf_game(s, g).map(|(sys, game)| (sys.name.clone(), game.path.clone())),
-            Item::System(_) | Item::Series(_) | Item::Favorites | Item::Streaming | Item::Search | Item::JustPlay | Item::Crate | Item::Curator | Item::Lens | Item::SmartShelf(_) | Item::Sticker(_) | Item::History | Item::Review(_) | Item::Rediscover | Item::MysteryBox => None,
+            Item::System(_) | Item::Series(_) | Item::Favorites | Item::Streaming | Item::Search | Item::JustPlay | Item::Crate | Item::Curator | Item::Lens | Item::SmartShelf(_) | Item::Sticker(_) | Item::History | Item::Review(_) | Item::Rediscover | Item::Rentals | Item::MysteryBox => None,
         }
     }
 
@@ -8484,7 +8485,7 @@ impl App {
     fn describe(&self, item: Item) -> (String, String, String, String) {
         match item {
             Item::Streaming => ("PC streaming".into(), "streaming".into(), "Moonlight".into(), "Play your PC's games over Wi-Fi with Moonlight".into()),
-            Item::Curator | Item::Lens | Item::SmartShelf(_) | Item::Sticker(_) | Item::History | Item::Review(_) | Item::Rediscover | Item::MysteryBox => self.curator_describe(item),
+            Item::Curator | Item::Lens | Item::SmartShelf(_) | Item::Sticker(_) | Item::History | Item::Review(_) | Item::Rediscover | Item::Rentals | Item::MysteryBox => self.curator_describe(item),
             Item::Search => ("Search".into(), "search".into(), "All games".into(), "Find any game by its name, typos and all".into()),
             Item::Series(i) => self.series_describe(i),
             // A RomM game Search found off the shelf (its card): its name and its system.
@@ -15026,7 +15027,7 @@ fn split_big_is_side(item: Item) -> bool {
             | Item::History
             | Item::Review(_)
             | Item::Rediscover
-            | Item::MysteryBox
+            | Item::Rentals | Item::MysteryBox
     )
 }
 

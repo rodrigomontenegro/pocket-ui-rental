@@ -172,6 +172,7 @@ BIN_UNIT_COVERAGE = {
     'app_emu_choice.rs': [('tests/emulator_routes.rs', 'release_probe_checks_the_emulator_and_core_of_every_populated_system')],
     'app_bluetooth.rs': [('src/app_bluetooth.rs', 'file_source_rule_bluetooth_switch')],
     'app_tailscale.rs': [('src/app_tailscale.rs', 'file_source_rule_tailscale_switch')],
+    'app_rentals/model.rs': [('src/app_rentals/model.rs', 'records_round_trip_without_writing_pocket_settings')],
     'app_card_update.rs': [('src/app_card_update.rs', 'file_source_rule_card_update_seen')],
     'app_library.rs': [('src/app_library.rs', 'file_source_rule_library_unread_count')],
     'app_sync_conflicts.rs': [('src/app_sync_conflicts.rs', 'file_source_rule_sync_conflicts_seen')],

@@ -1,3 +1,15 @@
+## Pocket UI Rental · Videoclub
+
+**Fork experimental para Pocket UI 1.0.1.** Sumá una estantería rotativa a tu biblioteca local.
+[Instalación reversible, uso y restauración](deploy/rental/README.md) para ROCKNIX y tarjetas compatibles.
+La Anbernic RG34XXSP con ROCKNIX es el primer objetivo. Falta la prueba en consola.
+
+**Experimental 1.0.1 fork.** [Install, restore and build Rental](deploy/rental/README.md#english)
+or see [how to rent a game](docs/user/curator.md#video-club-rental-fork).
+The original project's links and downloads below are for standard Pocket UI.
+
+---
+
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/media/logo-on-dark.png">

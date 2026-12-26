@@ -8102,3 +8102,40 @@ Wi-Fi sign-ins are unencrypted. Only use a network you trust.	Die Anmeldung übe
 ScreenScraper is off.	ScreenScraper ist aus.
 ScreenScraper is off. To turn it on, open {s} on your handheld.	ScreenScraper ist aus. Du kannst ScreenScraper auf deinem Handheld unter {s} einschalten.
 Another sign-in is in progress.	Eine andere Anmeldung läuft gerade.
+Video club	Videothek
+Rentals	Ausleihe
+Rent games from a rotating shelf	Spiele aus einem wechselnden Angebot ausleihen
+My rentals	Ausgeliehen
+Rental shelf	Spielauswahl
+Return history	Rückgaben
+Rental rules	Leihregeln
+Offers per system	Angebot pro System
+Active rentals	Gleichzeitig ausgeliehen
+Rentals per visit	Ausleihen pro Besuch
+Days per cycle	Tage pro Zyklus
+Same genre per system	Gleiches Genre je System
+Same series per system	Gleiche Serie je System
+Cycles after dropping	Pause nach Abbruch (Zyklen)
+Abandoned	Abgebrochen
+Unfinished	Nicht beendet
+Cannot read rental records. Check the card.	Leihdaten nicht lesbar. Prüfe die Karte.
+Cannot save rentals. Check the card.	Leihdaten nicht gespeichert. Prüfe die Karte.
+New rental shelf	Neues Angebot
+Visit limit reached	Besuchslimit erreicht
+Return a game first	Gib erst ein Spiel zurück
+Unavailable	Nicht verfügbar
+Added to my rentals	Ausgeliehen
+Game returned	Spiel zurückgegeben
+Rules saved	Regeln gespeichert
+Return game	Zurückgeben
+Next rotation in {n} days	Wechsel in {n} Tagen
+Next rotation tomorrow	Wechsel morgen
+Active rentals: {n}/{n2}	Ausgeliehen: {n}/{n2}
+This visit: {n}/{n2}	Dieser Besuch: {n}/{n2}
+Rent	Ausleihen
+Toggle replay	Erneut anbieten
+Newest first	Neueste zuerst
+Replay enabled	Wieder im Angebot
+No active rentals	Nichts ausgeliehen
+No returns yet	Noch keine Rückgabe
+No games available this cycle	Derzeit keine Spiele

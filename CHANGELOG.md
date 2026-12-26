@@ -5,6 +5,10 @@ Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor 
 
 ## [Unreleased]
 
+### New features
+
+- **Video club (Rental fork)** · Rent games from a rotating local shelf, return them and set your own limits. See the [install and restore guide](deploy/rental/README.md) for the community builds.
+
 ## [1.0.1] - 2026-12-25
 
 ### Highlights
