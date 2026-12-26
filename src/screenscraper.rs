@@ -2,9 +2,8 @@
 //! its spine, the whole box as one texture, the cartridge or disc label (docs/SCREENSCRAPER.md). Prepared for 0.8; the
 //! settings row and the renderer's use of the new pictures are later steps.
 //!
-//! * **Only with pocket-ui's developer id.** ScreenScraper's API is for free frontends that present themselves and get a
-//!   `devid`/`devpassword`. The release build gets them from the release tool's environment (`build.rs`,
-//!   `$OUT_DIR/screenscraper_dev.txt`), never from the repository; a build without them has no ScreenScraper at all ([`available`]).
+//! * **A developer id is required.** Linux Rental builds use a private file on the device (`device`).
+//!   Other targets retain the upstream release tool's build-time behaviour.
 //! * **The player's own account is optional** ([`login`], [`save_login`]): `<data>/screenscraper/login`, readable by its
 //!   owner only (`secret::write_private`), never logged, never on a command line. It brings the account's quota.
 //! * **A game is asked for by its checksum** (`jeuInfos.php`): the CRC-32 `rom_id` works out (for a zip or 7z the one
@@ -81,7 +80,7 @@ pub struct Dev {
 
 impl std::fmt::Debug for Dev {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("Dev").field("softname", &self.softname).finish_non_exhaustive()
+        f.debug_struct("Dev").finish_non_exhaustive()
     }
 }
 
@@ -98,15 +97,30 @@ pub fn unpack_dev(packed: &str) -> Option<Dev> {
         .then(|| Dev { id: id.to_string(), password: password.to_string(), softname: softname.to_string() })
 }
 
-/// The id this build was made with; None in every build without it (the feature is not there).
-pub fn dev() -> Option<Dev> {
-    // `build.rs` writes the packed id (empty without one) into the build's own folder, never into a printed line.
-    Some(include_str!(concat!(env!("OUT_DIR"), "/screenscraper_dev.txt")).trim()).filter(|p| !p.is_empty()).and_then(unpack_dev)
+impl Drop for Dev {
+    fn drop(&mut self) {
+        use zeroize::Zeroize;
+        self.id.zeroize();
+        self.password.zeroize();
+        self.softname.zeroize();
+    }
 }
 
-/// ScreenScraper is in this build: the settings row shows only then.
+#[cfg(target_os = "linux")]
+pub mod device;
+
+/// Load fresh credentials for each scan. Linux packages never contain a shared developer id.
+pub fn dev() -> Option<Dev> {
+    #[cfg(target_os = "linux")]
+    { device::credentials() }
+    #[cfg(not(target_os = "linux"))]
+    { unpack_dev(include_str!(concat!(env!("OUT_DIR"), "/screenscraper_dev.txt")).trim()) }
+}
+
+/// Opening a settings page or painting a frame should not reread a private file. Restart after a change.
 pub fn available() -> bool {
-    dev().is_some()
+    static HAS_DEV: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *HAS_DEV.get_or_init(|| dev().is_some())
 }
 
 /// The settings row shows (Settings → Games → Box art & downloads → ScreenScraper): in a build with the id, and in a

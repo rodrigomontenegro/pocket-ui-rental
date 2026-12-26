@@ -189,6 +189,7 @@ pub(crate) fn curator_name(page: &CuratorPage) -> &'static str {
         CuratorPage::Options { .. } => "Options",
         CuratorPage::Order { .. } => "Order",
         CuratorPage::Name(_) => "Name",
+        CuratorPage::Rentals(_) => "Rentals",
         CuratorPage::History(_) => "History",
         CuratorPage::Review(_) => "Review",
         CuratorPage::Pick { .. } => "Pick",

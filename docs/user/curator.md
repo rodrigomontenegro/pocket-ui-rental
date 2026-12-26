@@ -18,6 +18,25 @@ your shelf.
 The first time you highlight Curator or Just Play on Home, a one-time hint introduces it ("Curator: pick by mood,
 length, or what's new to you" / "Just Play: one press, the game you'd like now"; never shown in Kids Mode).
 
+### Video club (Rental fork)
+
+Open **Video club** on Home, or in **Curator** with Lens or the Cabinet look. It appears with games outside Kids Mode.
+If Curator is still getting ready, wait for the library scan to finish and open it again.
+
+- Choose **Rental shelf**, a system and a game. Press **A** to rent it. Left and Right switch systems.
+  A visit lasts until you back out of the system list. Each visit allows three rentals by default.
+- In **My rentals**, press **A** to play using your usual emulator settings. Your three active slots stay yours
+  through rotations. Press X to return a game, select Completed, Abandoned or Unfinished and confirm with **A**.
+- **Return history** lists the newest returns first. Press **A** on a completed game to allow or stop future offers.
+  Abandoned games wait four cycles. Unfinished games can reappear next cycle.
+- In **Rental rules**, use Left and Right to change values. Scroll below the general rules to change one system's
+  offer count. Go left past 1 to use the default again. Press **A** to save or B to cancel.
+
+The shelf rotates every seven days by the local calendar. Each system gets up to five games, aiming for at most
+two of a genre and one of a series where the collection allows. Changing selection rules redraws the shelf.
+The club keeps its own local record in `rentals-v1.json` in your Pocket UI data folder. You can still play any game
+from the regular library. Returning a game leaves saves and the library's play status alone.
+
 ### Lens
 
 *(Labels created in older versions still work in your library and existing smart shelves, though new labels can't be

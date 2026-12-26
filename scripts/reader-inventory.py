@@ -161,6 +161,7 @@ UNIT_COVERAGE = {
     'android_first_start.rs': [('src/android_first_start.rs', 'file_source_rule_first_start_games_folders')],
     'romm.rs': [('src/romm_tests.rs', 'file_source_rule_romm_account_token_catalog_device_id_and_parts')],
     'romm_net.rs': [('src/romm_net.rs', 'file_source_rule_http_answers')],
+    'screenscraper/device.rs': [('src/screenscraper/device.rs', 'private_credential_file_rejects_partial_records_links_and_exposed_permissions')],
     'screenscraper.rs': [('src/screenscraper_tests.rs', 'file_source_rule_screenscraper_login_index_and_state')],
     # PortMaster games from the card: zips, port.json inside them, runtime files.
     'ports_card.rs': [('src/ports_card_tests.rs', 'file_source_rule_card_ports')],
@@ -172,6 +173,7 @@ BIN_UNIT_COVERAGE = {
     'app_emu_choice.rs': [('tests/emulator_routes.rs', 'release_probe_checks_the_emulator_and_core_of_every_populated_system')],
     'app_bluetooth.rs': [('src/app_bluetooth.rs', 'file_source_rule_bluetooth_switch')],
     'app_tailscale.rs': [('src/app_tailscale.rs', 'file_source_rule_tailscale_switch')],
+    'app_rentals/model.rs': [('src/app_rentals/model.rs', 'records_round_trip_without_writing_pocket_settings')],
     'app_card_update.rs': [('src/app_card_update.rs', 'file_source_rule_card_update_seen')],
     'app_library.rs': [('src/app_library.rs', 'file_source_rule_library_unread_count')],
     'app_sync_conflicts.rs': [('src/app_sync_conflicts.rs', 'file_source_rule_sync_conflicts_seen')],

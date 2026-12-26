@@ -1,3 +1,16 @@
+## Pocket UI Rental · Videoclub
+
+**Fork experimental para Pocket UI 1.0.2.** Sumá una estantería rotativa a tu biblioteca local.
+[Instalación reversible, uso y restauración](deploy/rental/README.md) para ROCKNIX y tarjetas compatibles.
+[ScreenScraper se configura en la consola](deploy/rental/README.md#screenscraper-en-rocknix).
+La Anbernic RG34XXSP con ROCKNIX es el primer objetivo. Falta la prueba en consola.
+
+**Experimental 1.0.2 fork.** [Install, restore and build Rental](deploy/rental/README.md#english)
+or see [how to rent a game](docs/user/curator.md#video-club-rental-fork).
+The original project's links and downloads below are for standard Pocket UI.
+
+---
+
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/media/logo-on-dark.png">
@@ -77,7 +90,7 @@ PlayStation games now sit in clear jewel cases. Arcade games get their own **Arc
 - **Auto-Dock TV mode.** Plug into a TV or monitor to switch automatically to larger text, TV layout, external wireless or USB controller as Player 1, and HDMI audio on supported Linux outputs (**Settings → Screen & sound → TV dock mode**). BaseOS H700 and Android manage HDMI audio automatically; ROCKNIX H700 keeps audio on the handheld. Unplugging restores your handheld settings untouched.
 - **Fan translations and ROM hacks.** Keep [separate saves for each patch](docs/user/patches-msu1.md) so your original game keeps its own progress.
 
-[All features](https://pocketui.xyz/features.html) · [Release notes and checksums](https://github.com/robbyczgw-cla/pocket-ui/releases/tag/v1.0.1) · [Changelog](CHANGELOG.md)
+[All features](https://pocketui.xyz/features.html) · [Release notes and checksums](https://github.com/robbyczgw-cla/pocket-ui/releases/tag/v1.0.2) · [Changelog](CHANGELOG.md)
 
 ## Quick answers
 

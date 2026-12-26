@@ -110,6 +110,7 @@ pub(crate) struct NameEntry {
 
 /// A Curator page over the shelf or the card.
 pub(crate) enum Page {
+    Rentals(Box<super::app_rentals::Visit>),
     Lens(LensPage),
     Echoes(EchoesPage),
     Versions(VersionsPage),
@@ -462,6 +463,10 @@ impl App {
         (self.systems.get(s)?.games.get(g)?.path == f.path).then_some(Item::Game(s, g))
     }
 
+    pub(super) fn curator_catalog_ready(&self) -> bool {
+        self.curator.index.is_some() && self.curator.built_gen == Some(self.curator.library_gen)
+    }
+
     /// Favorites (and other lists the player made) with each game once, when Settings → Curator says so.
     pub(crate) fn curator_merge(&self, items: Vec<Item>) -> Vec<Item> {
         let Some(ix) = self.curator.index.as_ref().filter(|_| {
@@ -484,7 +489,7 @@ impl App {
         let p = &self.curator.prefs;
         let mut keys = Vec::new();
         // The Curator shelf holds History and the review too, once something was played (`app_history`).
-        if p.lens || self.history_shown() {
+        if p.lens || self.history_shown() || self.rentals_available() {
             keys.push(ShelfKey::Curator);
         }
         let mut pinned: Vec<ShelfKey> = Vec::new();
@@ -590,6 +595,9 @@ impl App {
         if self.history_shown() {
             items.push(Item::History);
             items.extend(self.year_row());
+        }
+        if self.rentals_available() {
+            items.push(Item::Rentals);
         }
         items
     }
@@ -724,6 +732,7 @@ impl App {
                 };
                 ("Rediscover".into(), CURATOR_STRIPE.into(), side, meta)
             }
+            Item::Rentals => ("Video club".into(), CURATOR_STRIPE.into(), "Rentals".into(), "Rent games from a rotating shelf".into()),
             Item::MysteryBox => {
                 let side = match self.mystery_box_unplayed_count() {
                     Some(0) => "All played".to_string(),
@@ -746,6 +755,7 @@ impl App {
             Item::SmartShelf(i) => Screen::Shelf(i),
             Item::Sticker(id) => Screen::Sticker(id),
             Item::Rediscover => Screen::Rediscover,
+            Item::Rentals => return self.open_rentals(),
             Item::MysteryBox => return self.mystery_box_open_fresh(),
             _ => return,
         };
@@ -1129,6 +1139,7 @@ impl App {
                     }
                 }
             },
+            Page::Rentals(p) => self.rental_input(p, b),
             Page::History(p) => self.history_input(p, b),
             Page::Review(p) => self.review_input(p, b),
             Page::Name(mut n) => {
@@ -1664,6 +1675,7 @@ impl App {
             Page::Lens(p) => self.paint_lens(c, p, true),
             Page::Echoes(p) => self.paint_echoes(c, p),
             Page::Versions(p) => self.paint_versions(c, p),
+            Page::Rentals(p) => self.paint_rentals(c, p),
             Page::History(p) => self.paint_history_page(c, p),
             Page::Review(p) => self.paint_review_page(c, p),
             Page::Stickers { sheet, .. } => {
@@ -2166,6 +2178,7 @@ impl App {
             Some(Page::Options { sheet, .. }) => (5, sheet.sel, 0, 0, 0),
             Some(Page::Order { sheet, .. }) => (9, sheet.sel, 0, 0, 0),
             Some(Page::Name(n)) => (6, n.kb.row * 16 + n.kb.col, n.kb.text.len(), n.kb.shift as usize, n.kb.symbols as usize),
+            Some(Page::Rentals(p)) => p.mark(),
             Some(Page::History(p)) => (7, p.sel, p.period.span as usize, p.period.first as usize, p.ready() as usize),
             Some(Page::Review(p)) => (8, p.card, p.period.first as usize, p.ready() as usize, 0),
             Some(Page::Pick { sheet, step }) => (10, sheet.sel, sheet.rows.len(), matches!(step, super::app_pick::Step::Actions(_)) as usize, 0),
@@ -2224,6 +2237,10 @@ impl App {
         // Covers (Home's panels, `app_home_panel`) are decoded on the spot, not on the loader's thread.
         self.pictures.sync = true;
         match what {
+            "rentals" => {
+                self.open_rentals();
+                keys(self, parts.get(1).copied().unwrap_or_default());
+            }
             // "home[:<look>[:<row>]]": Home in a look on the Curator row, or on `favorites`, `justplay`, the first pinned `shelf` or
             // `sticker`, or `nofavs` (Favorites whose games are all gone: the row as it would be with none).
             "home" => {

@@ -68,6 +68,8 @@ pub enum Item {
     Rediscover,
     /// Curator → Mystery Box (`app_mystery_box`): draw an unplayed game for a gentle 5-minute discovery try.
     MysteryBox,
+    /// Local rotating rental shop, backed by the existing library.
+    Rentals,
     /// "Just Play" on Home (`with_just_play`): A starts a suitable game at once, nothing to choose; X shows the game first, on its
     /// card (docs/CURATOR.md "Just Play", `Index::just_play`). Not a Curator row: it goes with its own switch.
     JustPlay,
@@ -121,7 +123,7 @@ impl Item {
 
     /// One of Curator's rows (they open a list or the Lens, they don't start anything).
     pub fn is_curator(self) -> bool {
-        matches!(self, Item::Curator | Item::Lens | Item::SmartShelf(_) | Item::Sticker(_) | Item::History | Item::Review(_) | Item::Rediscover | Item::MysteryBox)
+        matches!(self, Item::Curator | Item::Lens | Item::SmartShelf(_) | Item::Sticker(_) | Item::History | Item::Review(_) | Item::Rediscover | Item::Rentals | Item::MysteryBox)
     }
 
     /// Puts "Search" above everything else on Home but a Curator row on top, when there are games to search
@@ -245,7 +247,7 @@ pub fn hints(selected: Option<Item>, home: bool, starred: bool, system_page: boo
 /// [`hints`] with an explicit Quick settings key label (for platform-matrix tests).
 pub fn hints_with_quick_key(selected: Option<Item>, home: bool, starred: bool, system_page: bool, search: bool, quick_key: &'static str) -> Vec<(&'static str, &'static str)> {
     let action = match selected {
-        Some(Item::System(_) | Item::Series(_) | Item::Favorites | Item::Crate | Item::Search | Item::Curator | Item::Lens | Item::SmartShelf(_) | Item::Sticker(_) | Item::History | Item::Review(_) | Item::Rediscover | Item::MysteryBox) => "Open",
+        Some(Item::System(_) | Item::Series(_) | Item::Favorites | Item::Crate | Item::Search | Item::Curator | Item::Lens | Item::SmartShelf(_) | Item::Sticker(_) | Item::History | Item::Review(_) | Item::Rediscover | Item::Rentals | Item::MysteryBox) => "Open",
         Some(Item::Streaming) => "Start",
         _ => "Play",
     };

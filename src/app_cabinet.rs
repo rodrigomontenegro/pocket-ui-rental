@@ -1698,7 +1698,7 @@ impl App {
             },
             // Curator's boxes on its shelf (the Lens, smart shelves, stickers), coloured as Curator's rows are.
             // Their "ROM" only tells their pictures apart (and a renamed one from its old name); they have no box art.
-            Item::Curator | Item::Lens | Item::SmartShelf(_) | Item::Sticker(_) | Item::History | Item::Review(_) | Item::Rediscover | Item::MysteryBox => {
+            Item::Curator | Item::Lens | Item::SmartShelf(_) | Item::Sticker(_) | Item::History | Item::Review(_) | Item::Rediscover | Item::Rentals | Item::MysteryBox => {
                 let title = self.curator_describe(item).0;
                 Info {
                     rom: PathBuf::from(format!("curator/{item:?}/{title}/")),
@@ -1737,7 +1737,7 @@ impl App {
             Item::Streaming => "streaming",
             Item::Favorites => "favorites",
             Item::Sticker(_) => "sticker",
-            Item::Curator | Item::Lens | Item::SmartShelf(_) | Item::History | Item::Review(_) | Item::Rediscover | Item::MysteryBox | Item::JustPlay => "curator",
+            Item::Curator | Item::Lens | Item::SmartShelf(_) | Item::History | Item::Review(_) | Item::Rediscover | Item::Rentals | Item::MysteryBox | Item::JustPlay => "curator",
             Item::Crate => "crate",
             Item::Search => "search",
             // A series in the colours of its first game's console (`app_series::series_stripe_id`).
@@ -1758,14 +1758,14 @@ impl App {
     /// The case a game (or one of Curator's boxes) stands in on the shelf (`media`).
     pub(crate) fn medium(&self, item: Item) -> Medium {
         match item {
-            Item::Streaming | Item::JustPlay | Item::Crate | Item::Curator | Item::Lens | Item::SmartShelf(_) | Item::Sticker(_) | Item::History | Item::Review(_) | Item::Rediscover | Item::MysteryBox => Medium::Keep,
+            Item::Streaming | Item::JustPlay | Item::Crate | Item::Curator | Item::Lens | Item::SmartShelf(_) | Item::Sticker(_) | Item::History | Item::Review(_) | Item::Rediscover | Item::Rentals | Item::MysteryBox => Medium::Keep,
             _ => Medium::of(self.item_system(item)),
         }
     }
 
     pub(crate) fn form_factor(&self, item: Item) -> FormFactor {
         match item {
-            Item::Streaming | Item::JustPlay | Item::Crate | Item::Curator | Item::Lens | Item::SmartShelf(_) | Item::Sticker(_) | Item::History | Item::Review(_) | Item::Rediscover | Item::MysteryBox => FormFactor::DvdCase,
+            Item::Streaming | Item::JustPlay | Item::Crate | Item::Curator | Item::Lens | Item::SmartShelf(_) | Item::Sticker(_) | Item::History | Item::Review(_) | Item::Rediscover | Item::Rentals | Item::MysteryBox => FormFactor::DvdCase,
             _ => FormFactor::of(self.item_system(item)),
         }
     }
@@ -1864,7 +1864,17 @@ impl App {
                 .collect();
             (!cases.is_empty()).then_some((ShelfKey::System(s), cases))
         }));
-        let curator_shelves = curator.iter().map(|&k| (k, self.cabinet_curator_items(k).into_iter().map(|i| case(self, i)).collect())).collect();
+        // If the club adds a Curator shelf to a cabinet that previously had none,
+        // keep the first console and all existing shelf positions unchanged.
+        let mut curator_shelves = Vec::new();
+        for &key in &curator {
+            let shelf = (key, self.cabinet_curator_items(key).into_iter().map(|i| case(self, i)).collect());
+            if key == ShelfKey::Curator && !self.curator.prefs.lens && !self.history_shown() {
+                systems.push(shelf);
+            } else {
+                curator_shelves.push(shelf);
+            }
+        }
         self.cabinet.curator_keys = curator;
         self.cabinet.cab = Cabinet::build_keyed(recent, favorites, curator_shelves, systems);
         self.cabinet.scroll_x.retain(|k, _| self.cabinet.cab.shelves.iter().any(|s| s.key == *k));
@@ -1890,7 +1900,7 @@ impl App {
             let key = match (self.screen, item) {
                 _ if curator.is_some() => curator.unwrap_or(ShelfKey::Curator),
                 // Home's Curator rows: the shelf they stand for.
-                (_, Item::Curator | Item::History | Item::Review(_) | Item::Rediscover | Item::MysteryBox) => ShelfKey::Curator,
+                (_, Item::Curator | Item::History | Item::Review(_) | Item::Rediscover | Item::Rentals | Item::MysteryBox) => ShelfKey::Curator,
                 (_, Item::SmartShelf(i)) => ShelfKey::SmartShelf(i),
                 (_, Item::Sticker(id)) => ShelfKey::Sticker(id),
                 (_, Item::Recent(_) | Item::Streaming | Item::Search | Item::JustPlay | Item::Lens | Item::Crate | Item::OffShelf(..)) => ShelfKey::Continue,
@@ -5685,7 +5695,7 @@ fn emblem(item: Item) -> Option<&'static pocket_ui::system_art::Sprite> {
         Item::Favorites => Art::NoFavorites,
         Item::Search | Item::Lens => Art::Search,
         Item::SmartShelf(_) => Art::Sticker(Sticker::TenGames),
-        Item::History | Item::Review(_) | Item::Rediscover | Item::MysteryBox => Art::History,
+        Item::History | Item::Review(_) | Item::Rediscover | Item::Rentals | Item::MysteryBox => Art::History,
         Item::Crate => return Some(super::app_crate::crate_art()),
         Item::Recent(_) | Item::Game(..) | Item::OffShelf(..) | Item::System(_) | Item::Series(_) => return None,
     })

@@ -3552,6 +3552,32 @@ exit 0
         assert!(!d.card.tmp.join("data/controls-card-seen").exists(), "no list of consoles that had a card is kept");
     }
 
+    /// A rental uses the same launcher as the console shelf. The stand-in records the handoff only.
+    #[test]
+    fn rentals_keep_the_first_console_and_launch_only_from_my_rentals() {
+        let mut d = Driver::start("rental-shelf", true, |tmp, cmd| {
+            std::fs::write(tmp.join("data/curator.json"), r#"{"lens":false,"history":false}"#).unwrap();
+            cmd.env("POCKETUI_DEVICE", "rg34xx-sp");
+        });
+        d.wait(|d| d.log().contains("curator: 2 games"));
+        d.sees("Game Boy");
+        d.send("a");
+        d.sees("Tobu Tobu Girl");
+        d.send("b\ndown\ndown");
+        d.sees("Video club");
+        d.send("a");
+        d.sees("My rentals");
+        d.send("down\na\na");
+        d.sees("Tobu Tobu Girl");
+        d.send("a");
+        d.sees("No games available this cycle");
+        assert!(!d.card.tmp.join("run-game.started").exists());
+        d.send("b\nb\nup\na");
+        d.sees("Tobu Tobu Girl");
+        d.send("a");
+        d.wait(|d| d.card.tmp.join("run-game.started").exists());
+    }
+
     /// Just Play's one button too: the console's first game starts at once.
     #[test]
     fn just_play_starts_a_consoles_first_game_without_a_card() {

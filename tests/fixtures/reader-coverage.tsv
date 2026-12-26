@@ -95,6 +95,7 @@ src/app_players.rs	3	UNASSIGNED
 src/app_pocket_tv.rs	1	UNASSIGNED
 src/app_ports.rs	1	UNASSIGNED
 src/app_quick_quit.rs	1	UNASSIGNED
+src/app_rentals/model.rs	1	bin-unit:records_round_trip_without_writing_pocket_settings
 src/app_rescue.rs	2	UNASSIGNED
 src/app_romm.rs	5	bin-unit:file_source_rule_romm_server_file
 src/app_runs_on_android.rs	4	UNASSIGNED
@@ -320,6 +321,7 @@ src/save_history.rs	78	UNASSIGNED
 src/save_transfer.rs	7	save-transfer
 src/save_trouble.rs	4	save-trouble
 src/screenscraper.rs	6	unit:file_source_rule_screenscraper_login_index_and_state
+src/screenscraper/device.rs	6	unit:private_credential_file_rejects_partial_records_links_and_exposed_permissions
 src/screenscraper_disc.rs	4	UNASSIGNED
 src/screenscraper_facts.rs	3	UNASSIGNED
 src/screenscraper_manual.rs	7	UNASSIGNED

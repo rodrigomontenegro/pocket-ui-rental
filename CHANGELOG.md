@@ -5,6 +5,15 @@ Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor 
 
 ## [Unreleased]
 
+### New features
+
+- **Optional ScreenScraper credentials (Linux Rental fork)** · Configure developer access per device from an interactive terminal. Shared builds contain no developer credentials.
+- **Video club (Rental fork)** · Rent games from a rotating local shelf, return them and set your own limits. See the [install and restore guide](deploy/rental/README.md) for the community builds.
+
+### Changed
+
+- **Rental installers** · Install over Pocket UI 1.0.2 and restore its original frontend. Earlier backups remain separate.
+
 ## [1.0.2] - 2026-12-26
 
 ### Highlights
