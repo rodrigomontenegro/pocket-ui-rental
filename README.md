@@ -90,7 +90,7 @@ PlayStation games now sit in clear jewel cases. Arcade games get their own **Arc
 - **Auto-Dock TV mode.** Plug into a TV or monitor to switch automatically to larger text, TV layout, external wireless or USB controller as Player 1, and HDMI audio on supported Linux outputs (**Settings → Screen & sound → TV dock mode**). BaseOS H700 and Android manage HDMI audio automatically; ROCKNIX H700 keeps audio on the handheld. Unplugging restores your handheld settings untouched.
 - **Fan translations and ROM hacks.** Keep [separate saves for each patch](docs/user/patches-msu1.md) so your original game keeps its own progress.
 
-[All features](https://pocketui.xyz/features.html) · [Release notes and checksums](https://github.com/robbyczgw-cla/pocket-ui/releases/tag/v1.0.1) · [Changelog](CHANGELOG.md)
+[All features](https://pocketui.xyz/features.html) · [Release notes and checksums](https://github.com/robbyczgw-cla/pocket-ui/releases/tag/v1.0.2) · [Changelog](CHANGELOG.md)
 
 ## Quick answers
 

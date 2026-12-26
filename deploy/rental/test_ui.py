@@ -24,9 +24,13 @@ def run(folder, program):
     visible = folder / "visible.tsv"
     env["POCKETUI_VISIBLE_TEXT"] = str(visible)
 
+    # Keep any emulator and its flags while switching binaries on the same simulated card.
+    previous = os.environ.get("POCKETUI_RENTAL_PREVIOUS")
+    active = [*program[:-1], previous] if previous else program
+
     def snapshot(page):
         frame = folder / "screen.png"
-        subprocess.run([*program, "--snapshot", page, frame],
+        subprocess.run([*active, "--snapshot", page, frame],
                        env=env, check=True, timeout=90)
         assert struct.unpack(">II", frame.read_bytes()[16:24]) == (720, 480)
 
@@ -49,7 +53,10 @@ def run(folder, program):
         assert len(rented["loans"]) == 1
         game = rented["loans"][0]["game"]
         assert game in stock and game not in rented["stock"]
+        active = program
         assert press("a") == rented
+        if previous:
+            print("OK: the previous build's active loan and shelf survived the upgrade")
         assert press("axb") == rented
         returned = press("axda")
         assert not returned["loans"]

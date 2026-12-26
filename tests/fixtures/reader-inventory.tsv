@@ -369,8 +369,8 @@ src/app_players.rs	1	let view = SeatsView::read(Path::new(players::SEATS_FILE)).
 src/app_players.rs	1	std::fs::metadata(path).and_then(|m| m.modified()).ok()
 src/app_pocket_tv.rs	1	.open(std::env::temp_dir().join("pocket-showcase.log"));
 src/app_ports.rs	1	let cached = std::fs::read(data_dir.join("ports.json")).map(|b| ports::parse_catalog(&b)).unwrap_or_default();
-src/app_rentals/model.rs	1	match std::fs::read(dir.join("rentals-v1.json")) {
 src/app_quick_quit.rs	1	if run.quit_keys != QuitKeys::PocketUi && run.options.open(&self.data_dir, &run.system, &run.path).value_of(KEY) != "on" {
+src/app_rentals/model.rs	1	match std::fs::read(dir.join("rentals-v1.json")) {
 src/app_rescue.rs	1	if let Some((_, dev)) = pocket_ui::touch::linux::open() {
 src/app_rescue.rs	1	let what = WhatHappened::read(reason, data_dir, &log);
 src/app_romm.rs	1	.or_insert_with(|| std::fs::read_dir(dir).map(|r| r.filter_map(|e| e.ok()).map(|e| e.file_name().to_string_lossy().to_lowercase()).collect()).unwrap_or_default())

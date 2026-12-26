@@ -5,6 +5,7 @@ here=$(cd "$(dirname "$0")" && pwd -P)
 app=${POCKETUI_INSTALL_ROOT:-}/storage/pocket-ui
 mode=install
 case ${0##*/} in Restore*) mode=restore;; esac
+version=@VERSION@
 id=@DIGEST@
 report() {
     printf '%s\n' "$1"
@@ -35,7 +36,7 @@ valid_release() {
 valid_release "$old" || stop 'Unknown installation layout.'
 [[ $(readlink pocket-ui) == current/pocket-ui && $(readlink pocket-core) == current/pocket-core ]] || stop 'Unexpected launcher links.'
 version_ok() {
-    [[ $("$1/pocket-ui" --version) == 'pocket-ui 1.0.1' && $("$1/pocket-core" --version) == 'pocket-core 1.0.1' ]]
+    [[ $("$1/pocket-ui" --version) == "pocket-ui $version" && $("$1/pocket-core" --version) == "pocket-core $version" ]]
 }
 digest() { sha256sum "$1" | cut -d ' ' -f 1; }
 link_release() {
@@ -53,13 +54,13 @@ if [[ $mode == restore ]]; then
     report 'Original restored. Restart ROCKNIX. / Original restaurado. Reinicia ROCKNIX.'
     exit 0
 fi
-version_ok "$old" || stop 'Requires Pocket UI 1.0.1. / Requiere Pocket UI 1.0.1.'
+version_ok "$old" || stop "Requires Pocket UI $version. / Requiere Pocket UI $version."
 [[ $(digest "$old/pocket-ui") != "$id" ]] || stop 'Already installed. / Ya instalado.'
 payload="$here/pocket-ui-rental/frontend"
 [[ -f $payload && $(digest "$payload") == "$id" ]] || stop 'Missing or damaged package. / Paquete incompleto.'
 [[ ! -e $old/.frontend-new && ! -L $old/.frontend-new && ! -L $old/.rental-original ]] || stop 'Unexpected release contents.'
 # A new directory per install keeps the previous release intact, even across power loss.
-stage=$(mktemp -d releases/1.0.1-rental-XXXXXXXX)
+stage=$(mktemp -d "releases/$version-rental-XXXXXXXX")
 trap 'report "Installation interrupted. Check free space and restart ROCKNIX."' ERR
 cp -a "$old/." "$stage/"
 chmod 755 "$stage"

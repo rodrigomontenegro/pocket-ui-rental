@@ -94,8 +94,8 @@ src/app_pixel_path.rs	2	UNASSIGNED
 src/app_players.rs	3	UNASSIGNED
 src/app_pocket_tv.rs	1	UNASSIGNED
 src/app_ports.rs	1	UNASSIGNED
-src/app_rentals/model.rs	1	bin-unit:records_round_trip_without_writing_pocket_settings
 src/app_quick_quit.rs	1	UNASSIGNED
+src/app_rentals/model.rs	1	bin-unit:records_round_trip_without_writing_pocket_settings
 src/app_rescue.rs	2	UNASSIGNED
 src/app_romm.rs	5	bin-unit:file_source_rule_romm_server_file
 src/app_runs_on_android.rs	4	UNASSIGNED

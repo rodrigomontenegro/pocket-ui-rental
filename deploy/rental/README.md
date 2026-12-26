@@ -2,7 +2,7 @@
 
 [English](#english) · [Build and test](#build-and-test)
 
-Versión experimental de la comunidad para **Pocket UI 1.0.1 ya instalado**. Primero probamos el perfil
+Versión experimental de la comunidad para **Pocket UI 1.0.2 ya instalado**. Primero probamos el perfil
 Anbernic RG34XXSP de ROCKNIX a 720 × 480 en simulación. Falta probar la instalación, los botones, el
 lanzamiento de juegos, las partidas y la suspensión en una consola real con cada sistema.
 
@@ -12,7 +12,13 @@ La biblioteca y las imágenes locales siguen disponibles sin esa configuración.
 
 ## ROCKNIX
 
-1. Comprobá que Pocket UI y pocket-core sean 1.0.1. Si tenés otra versión, usá primero la vía de
+Si Pocket UI ya se actualizó a **1.0.2**, instalá este paquete directamente sobre esa versión.
+Si quedaron archivos del instalador anterior en `roms/ports`, reemplazá juntos los dos scripts y la
+carpeta `pocket-ui-rental`. No hace falta volver a 1.0.1. La restauración de este paquete vuelve a
+**1.0.2**. Tanto la instalación como la restauración conservan las preferencias, los alquileres y las
+credenciales locales de ScreenScraper.
+
+1. Comprobá que Pocket UI y pocket-core sean 1.0.2. Si tenés una versión anterior, usá la vía de
    actualización oficial hasta esa versión. Si tenés una versión posterior, conservala y esperá un paquete
    compatible. Terminá cualquier actualización pendiente. Con la consola apagada, hacé una copia de la
    tarjeta, en particular de la configuración y las partidas. Usá alimentación estable.
@@ -97,7 +103,7 @@ adicionales. La devolución no modifica tus partidas ni los estados de la biblio
 
 ## BaseOS y otras tarjetas
 
-Usá el ZIP **BaseOS** para Pocket UI 1.0.1 con la estructura `pocket-ui/app/bin`. El instalador de tarjeta
+Usá el ZIP **BaseOS** para Pocket UI 1.0.2 con la estructura `pocket-ui/app/bin`. El instalador de tarjeta
 también reconoce las estructuras equivalentes de TrimUI y dArkOS (`ports/pocket-ui`). Son objetivos
 experimentales. Usá siempre el paquete ROCKNIX si tenés ROCKNIX.
 
@@ -105,15 +111,17 @@ Con la consola apagada, hacé una copia de la tarjeta, montala en la computadora
 en la computadora. Desde la carpeta extraída `pocket-ui-rental`, ejecutá
 `python3 card.py "/ruta/a/la/tarjeta"` (Python 3.9 o posterior). Indicá la raíz de la tarjeta que contiene la
 aplicación. Para restaurar usá `python3 card.py "/ruta/a/la/tarjeta" --restore`. Expulsá la tarjeta de forma
-segura antes de encender. Conservá la carpeta `rental-backup-1.0.1` en la tarjeta y el ZIP de esta versión.
+segura antes de encender. Conservá la carpeta `rental-backup-1.0.2` en la tarjeta y el ZIP de esta versión.
 
 ## English
 
-Community preview for an **existing Pocket UI 1.0.1** installation. The priority is ROCKNIX on the
+Community preview for an **existing Pocket UI 1.0.2** installation. The priority is ROCKNIX on the
 Anbernic RG34XXSP. Host simulations cover 720 × 480. Physical installation, recovery, buttons, emulator
 launch, saves and suspend still need testing on every target. Back up the card first, check the ZIP's
 SHA-256, finish pending updates, allow space for a second copy of the current release and use stable power.
-Keep newer installations on their own versions.
+Keep newer installations on their own versions. If the official updater already installed 1.0.2, use
+this package directly and replace both old ROCKNIX scripts and their companion folder together. Restore
+returns to the original 1.0.2. Local settings, rental history and ScreenScraper credentials stay in place.
 
 - **ROCKNIX** — Extract the ROCKNIX ZIP directly into `roms/ports`, keeping both scripts and the adjacent
   `pocket-ui-rental` folder. Exit any game. Hold SELECT + START in Pocket UI to open EmulationStation.
@@ -121,10 +129,10 @@ Keep newer installations on their own versions.
   run **Restore Pocket UI Rental** in Ports and restart. Over SSH, run the matching Bash command above.
   The installer checks the current frontend and pocket-core, stages a copy of the release and switches
   `current` after verification. Keep the restore script and original release.
-- **BaseOS** — For a 1.0.1 ARM64 card with `pocket-ui/app/bin`, turn off the device and mount the card on
+- **BaseOS** — For a 1.0.2 ARM64 card with `pocket-ui/app/bin`, turn off the device and mount the card on
   a computer. Extract the BaseOS ZIP on the computer. Inside `pocket-ui-rental`, run
   `python3 card.py "/path/to/card"` with Python 3.9+. The same layout on TrimUI and under `ports/pocket-ui`
-  on dArkOS is experimental. Keep `rental-backup-1.0.1`. Run the same command with `--restore` to undo.
+  on dArkOS is experimental. Keep `rental-backup-1.0.2`. Run the same command with `--restore` to undo.
   Always eject safely.
 - Restore the original frontend before official app updates. Local artwork stays in place.
   This development build leaves upstream signature checks in place.
@@ -161,7 +169,7 @@ Pocket UI version with the results. Keep personal paths, files and logs private.
 
 ## Build and test
 
-Use the repository's Linux build dependencies, Rust with the AArch64 GNU target, cargo-zigbuild, Zig and Python 3.
+Use the repository's Linux build dependencies, Rust with the AArch64 GNU target, cargo-zigbuild, Zig and Python 3.11+ for packaging.
 From a clean checkout of this fork, with the release version environment variable unset, run the following
 commands from the repository root. Use separate target directories so the two binaries stay distinct.
 
@@ -198,6 +206,10 @@ git archive --format=tar.gz --prefix=pocket-ui-rental/ HEAD -o "$out/source.tar.
 (cd "$out" && sha256sum rocknix.zip card.zip source.tar.gz > SHA256SUMS.txt)
 echo "$out"
 ```
+
+To test an upgrade, set `POCKETUI_RENTAL_PREVIOUS` to an older Rental executable when running
+`test_ui.py`. The previous build creates the loan, then the current build reopens the same test library
+and checks the loan and shelf before returning the game. Both executables must use the same architecture.
 
 Distribute the matching source archive and checksums with both ZIPs. Each ZIP contains notices and a source
 link pinned to the packaging commit. No ROMs or emulator binaries are supplied by these overlays.

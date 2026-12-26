@@ -1,4 +1,4 @@
-"""Install or restore a 1.0.1 frontend on a mounted handheld card, from a PC."""
+"""Install or restore the Rental frontend on a mounted handheld card, from a PC."""
 import argparse
 import hashlib
 import os
@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
+VERSION = "@VERSION@"
 DIGEST = "@DIGEST@"
 
 
@@ -53,13 +54,13 @@ def main():
     app = root / "app"
     ui = app / "bin/pocket-ui"
     check(not ui.is_symlink() and ui.resolve().is_relative_to(args.card.resolve()), "Unexpected link.")
-    check((app / "RELEASE").is_file() and (app / "RELEASE").read_text().strip() == "1.0.1", "Requires Pocket UI 1.0.1.")
+    check((app / "RELEASE").is_file() and (app / "RELEASE").read_text().strip() == VERSION, f"Requires Pocket UI {VERSION}.")
     check((app / "bin/pocket-core").is_file() and (app / "bin/pocket-fb").is_file(), "Incomplete installation.")
     check(not (root / "storage/pocket-ui/update-pending").exists(), "Finish the pending update first.")
     with ui.open("rb") as stream:
         header = stream.read(20)
     check(header[:6] == b"\x7fELF\x02\x01" and header[18:] == b"\xb7\x00", "Expected AArch64.")
-    backup = root / "rental-backup-1.0.1"
+    backup = root / f"rental-backup-{VERSION}"
     original = backup / "pocket-ui"
     checksum = backup / "original.sha256"
     check(not any(p.is_symlink() for p in (backup, original, checksum)), "Unexpected backup link.")
