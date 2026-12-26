@@ -6,6 +6,10 @@ Versión experimental de la comunidad para **Pocket UI 1.0.1 ya instalado**. Pri
 Anbernic RG34XXSP de ROCKNIX a 720 × 480 en simulación. Falta probar la instalación, los botones, el
 lanzamiento de juegos, las partidas y la suspensión en una consola real con cada sistema.
 
+**Antes de instalar** tené en cuenta que la compilación comunitaria no incluye las credenciales de desarrollador
+de ScreenScraper. Las imágenes locales siguen disponibles. Para descargar desde ese servicio o usar las
+actualizaciones oficiales de la aplicación, restaurá la interfaz original que incluía esas funciones.
+
 ## ROCKNIX
 
 1. Comprobá que Pocket UI y pocket-core sean 1.0.1. Si tenés otra versión, usá primero la vía de
@@ -88,7 +92,9 @@ Keep newer installations on their own versions.
   `python3 card.py "/path/to/card"` with Python 3.9+. The same layout on TrimUI and under `ports/pocket-ui`
   on dArkOS is experimental. Keep `rental-backup-1.0.1`. Run the same command with `--restore` to undo.
   Always eject safely.
-- Restore before official app updates. This development build leaves upstream signature checks in place.
+- The community build omits the ScreenScraper developer credentials and downloads. Local artwork stays in place.
+  Restore the original frontend for its ScreenScraper support and official app updates.
+  This development build leaves upstream signature checks in place.
   Both methods keep the existing core, system setup and saves. Restoring leaves the rental ledger on disk.
 
 Find **Video club** at the end of Home or under **Curator** with Lens or Cabinet, outside Kids Mode. Under **Rental shelf**
@@ -114,7 +120,7 @@ commands from the repository root. Use separate target directories so the two bi
 
 ```bash
 set -e
-unset POCKETUI_VERSION
+unset POCKETUI_VERSION POCKETUI_SCREENSCRAPER_DEVID POCKETUI_SCREENSCRAPER_DEVPASSWORD POCKETUI_SCREENSCRAPER_SOFTNAME
 cargo test --locked --bin pocket-ui
 cargo test --locked --lib -- shelf:: i18n:: manual:: curator::
 cargo test --locked --test user_journeys -- rentals_keep_the_first_console
