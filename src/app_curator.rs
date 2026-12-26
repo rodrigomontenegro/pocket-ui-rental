@@ -570,9 +570,6 @@ impl App {
             // Without the Lens there is no Curator row: History stands on Home itself, once something was played.
             rows.push(Item::History);
         }
-        if !p.lens && self.rentals_available() {
-            rows.push(Item::Rentals);
-        }
         // From 15 December to 15 January the year's cards stand on Home (`app_year`).
         with_year_row(rows, self.year_on_home().then(|| self.review_year()))
     }

@@ -9,7 +9,7 @@ lanzamiento de juegos, las partidas y la suspensión en una consola real con cad
 ## ROCKNIX
 
 1. Comprobá que Pocket UI y pocket-core sean 1.0.1. Si tenés otra versión, usá primero la vía de
-   actualización oficial hasta esa versión. Si tenés una versión posterior, conservála y esperá un paquete
+   actualización oficial hasta esa versión. Si tenés una versión posterior, conservala y esperá un paquete
    compatible. Terminá cualquier actualización pendiente. Con la consola apagada, hacé una copia de la
    tarjeta, en particular de la configuración y las partidas. Usá alimentación estable.
 2. Verificá el SHA-256 del ZIP de **ROCKNIX**. Descomprimí su contenido dentro de `roms/ports` por Samba o
@@ -18,7 +18,7 @@ lanzamiento de juegos, las partidas y la suspensión en una consola real con cad
 3. Cerrá cualquier juego. Volvé a EmulationStation manteniendo **SELECT + START** desde el menú de
    Pocket UI. Si hace falta, actualizá las listas de juegos. En **Ports**, ejecutá **Install Pocket UI Rental**.
    Esperá el mensaje de instalación correcta y reiniciá ROCKNIX.
-4. Buscá **Videoclub** en Inicio o dentro de **Curator** si usás Lens o la vista de mueble. Si todavía
+4. Buscá **Videoclub** al final de Inicio o dentro de **Curator** si usás Lens o la vista de mueble. Si todavía
    se está leyendo la biblioteca, esperá unos segundos y volvé a entrar.
 
 **Para volver atrás**, ejecutá **Restore Pocket UI Rental** desde Ports y reiniciá. Si no podés entrar a
@@ -91,12 +91,20 @@ Keep newer installations on their own versions.
 - Restore before official app updates. This development build leaves upstream signature checks in place.
   Both methods keep the existing core, system setup and saves. Restoring leaves the rental ledger on disk.
 
-Find **Video club** on Home or under **Curator** with Lens or Cabinet, outside Kids Mode. Under **Rental shelf**
+Find **Video club** at the end of Home or under **Curator** with Lens or Cabinet, outside Kids Mode. Under **Rental shelf**
 press **A** on a game to rent it. Go back to the club menu to end a visit. In **My rentals**, **A** plays
 and **X** opens the return options. **Return history** lets you enable replay after completion. **Rental rules**
 uses Left/Right, **A** to save and **B** to cancel. Defaults are five offers per system, seven days, three active,
 three per visit, two of each genre and one per series where possible, and four cycles after abandoning.
 The regular library stays available. Keep the local `rentals-v1.json` private as it contains game paths and history.
+
+### Before calling a device tested
+
+Use a spare copy of a configured card. Verify existing favourites, keys and saves before and after install.
+Check the first console still opens with **A**, rent a game, restart and check the loan survives. Launch it,
+confirm actual gameplay and load an existing save. Check lid sleep and resume, quit normally, return the game
+and restore the original frontend. Check the same settings and save again. Record the device revision, OS and
+Pocket UI version with the results. Keep personal paths, files and logs private.
 
 ## Build and test
 
@@ -109,6 +117,7 @@ set -e
 unset POCKETUI_VERSION
 cargo test --locked --bin pocket-ui
 cargo test --locked --lib -- shelf:: i18n:: manual:: curator::
+cargo test --locked --test user_journeys -- rentals_keep_the_first_console
 cargo build --locked --bin pocket-ui
 python3 -I deploy/rental/test_install.py
 python3 -I deploy/rental/test_ui.py

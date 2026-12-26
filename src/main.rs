@@ -2697,7 +2697,12 @@ impl App {
         // "Just Play" right above Continue (`app_curator`: with the Curator's switch, not in Kids Mode).
         let home = Item::with_just_play(home, self.just_play_on());
         // By series (Settings › Look › Layout › Order): the series' shelves in place of the systems (`app_series`).
-        self.series_home(home)
+        let mut home = self.series_home(home);
+        // Keep the first console selected on a fresh card, and every existing row in place.
+        if !self.curator.prefs.lens && self.theme != Theme::Cabinet && self.rentals_available() {
+            home.push(Item::Rentals);
+        }
+        home
     }
 
     fn rebuild(&mut self) {

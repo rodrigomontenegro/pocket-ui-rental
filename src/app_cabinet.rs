@@ -1858,7 +1858,17 @@ impl App {
                 .collect();
             (!cases.is_empty()).then_some((ShelfKey::System(s), cases))
         }));
-        let curator_shelves = curator.iter().map(|&k| (k, self.cabinet_curator_items(k).into_iter().map(|i| case(self, i)).collect())).collect();
+        // If the club adds a Curator shelf to a cabinet that previously had none,
+        // keep the first console and all existing shelf positions unchanged.
+        let mut curator_shelves = Vec::new();
+        for &key in &curator {
+            let shelf = (key, self.cabinet_curator_items(key).into_iter().map(|i| case(self, i)).collect());
+            if key == ShelfKey::Curator && !self.curator.prefs.lens && !self.history_shown() {
+                systems.push(shelf);
+            } else {
+                curator_shelves.push(shelf);
+            }
+        }
         self.cabinet.curator_keys = curator;
         self.cabinet.cab = Cabinet::build_keyed(recent, favorites, curator_shelves, systems);
         self.cabinet.scroll_x.retain(|k, _| self.cabinet.cab.shelves.iter().any(|s| s.key == *k));
