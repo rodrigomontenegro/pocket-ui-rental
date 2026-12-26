@@ -126,6 +126,12 @@ include!("src/screenscraper_mask.rs");
 /// values the file is empty and the feature is not in the build (no row, no request). Never printed: not even masked in
 /// a `cargo:` line, which cargo keeps in the build's output file and shows with `-vv`.
 fn screenscraper_dev(root: &Path) {
+    // Never consume release credentials for Linux. Clear stale output even in a reused build directory.
+    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("linux") {
+        let out = PathBuf::from(std::env::var_os("OUT_DIR").expect("cargo sets OUT_DIR"));
+        std::fs::write(out.join("screenscraper_dev.txt"), b"").expect("clear screenscraper_dev.txt");
+        return;
+    }
     for var in ["POCKETUI_SCREENSCRAPER_DEVID", "POCKETUI_SCREENSCRAPER_DEVPASSWORD", "POCKETUI_SCREENSCRAPER_SOFTNAME"] {
         println!("cargo:rerun-if-env-changed={var}");
     }

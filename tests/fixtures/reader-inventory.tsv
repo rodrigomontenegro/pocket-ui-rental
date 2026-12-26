@@ -1870,6 +1870,12 @@ src/save_transfer.rs	1	std::fs::metadata(path).and_then(|m| m.modified()).ok().a
 src/save_trouble.rs	1	Trouble::from_word(&std::fs::read_to_string(file).ok()?)
 src/save_trouble.rs	2	let line = std::fs::read_to_string(file).ok()?;
 src/save_trouble.rs	1	} else if std::fs::read_to_string(file).is_ok_and(|s| is_moment_notice(&s)) {
+src/screenscraper/device.rs	1	.open(dir.join(FILE))
+src/screenscraper/device.rs	1	.read(true)
+src/screenscraper/device.rs	1	f.take(LIMIT + 1).read_to_string(&mut data).ok()?;
+src/screenscraper/device.rs	1	fs::symlink_metadata(dir).is_ok_and(|m| m.is_dir() && m.uid() == owner && m.mode() & 0o777 == 0o700)
+src/screenscraper/device.rs	1	if fs::symlink_metadata(&file).is_ok() && load(dir).is_none() {
+src/screenscraper/device.rs	1	let m = f.metadata().ok()?;
 src/screenscraper.rs	1	let bytes = std::fs::metadata(&part).map_or(0, |m| m.len());
 src/screenscraper.rs	1	let days = match std::fs::read_to_string(day_file(data_dir)) {
 src/screenscraper.rs	1	let m = crate::background_io::metadata(rom).ok()?;

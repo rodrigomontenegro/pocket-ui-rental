@@ -21,6 +21,18 @@ through stdin as a curl config, never on a command line), Android's HTTPS (`Romm
 
 ## The developer id
 
+### Rental fork on Linux
+
+Linux builds ignore developer credentials at compile time, including values inherited from the original
+release scripts. Each installation may opt in with `pocket-ui --screenscraper-dev set` over an interactive
+SSH session. See the [setup and removal guide](../deploy/rental/README.md#optional-screenscraper-setup-on-rocknix).
+The optional `check` command uses the normal API client and guest quota to ask for the systems list.
+Only availability is cached for the UI. Each scan reads its own credentials. Neither the web companion nor
+the player account is used to manage the developer file. The original metadata proxy returns normalized
+game data and does not supply this client's media endpoints.
+
+### Original build-time setup for other targets
+
 ScreenScraper's API is for free, distributed frontends that present themselves in its forum and get a `devid` and
 `devpassword`; `softname` names the program. pocket-ui's application is under way (25.11.2026). The id is never in the
 repository:

@@ -2,6 +2,7 @@
 
 **Fork experimental para Pocket UI 1.0.1.** Sumá una estantería rotativa a tu biblioteca local.
 [Instalación reversible, uso y restauración](deploy/rental/README.md) para ROCKNIX y tarjetas compatibles.
+[ScreenScraper se configura en la consola](deploy/rental/README.md#screenscraper-en-rocknix).
 La Anbernic RG34XXSP con ROCKNIX es el primer objetivo. Falta la prueba en consola.
 
 **Experimental 1.0.1 fork.** [Install, restore and build Rental](deploy/rental/README.md#english)

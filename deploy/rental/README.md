@@ -6,9 +6,9 @@ Versión experimental de la comunidad para **Pocket UI 1.0.1 ya instalado**. Pri
 Anbernic RG34XXSP de ROCKNIX a 720 × 480 en simulación. Falta probar la instalación, los botones, el
 lanzamiento de juegos, las partidas y la suspensión en una consola real con cada sistema.
 
-**Antes de instalar** tené en cuenta que la compilación comunitaria no incluye las credenciales de desarrollador
-de ScreenScraper. Las imágenes locales siguen disponibles. Para descargar desde ese servicio o usar las
-actualizaciones oficiales de la aplicación, restaurá la interfaz original que incluía esas funciones.
+El videoclub funciona sin internet. Para descargar imágenes de ScreenScraper podés
+[configurar tus credenciales en la consola](#screenscraper-en-rocknix). Cada instalación usa sus propios datos.
+La biblioteca y las imágenes locales siguen disponibles sin esa configuración.
 
 ## ROCKNIX
 
@@ -40,6 +40,40 @@ antes de cambiar el enlace `current`. Dejá espacio para otra copia de la versi�
 leé el mensaje y conservá la carpeta original y el restaurador. Restaurar conserva el historial y las
 copias de los ejecutables. Para usar las actualizaciones oficiales de Pocket UI, restaurá primero el original.
 Esta compilación aparece como desarrollo y mantiene intacta la verificación de firmas del proyecto.
+
+## ScreenScraper en ROCKNIX
+
+Después de instalar Rental, activá temporalmente **Acceso remoto (SSH)** en los ajustes de Pocket UI.
+Desde una computadora de tu red, ejecutá el comando SSH que muestra la consola y verificá el equipo al
+conectarte. En esa terminal, ejecutá esta línea sin agregarle ningún dato.
+
+```sh
+/storage/pocket-ui/pocket-ui --screenscraper-dev set
+```
+
+Ingresá, en orden, el **DEVID**, el **DEVPASSWORD** y el **SOFTNAME** autorizado por ScreenScraper para tu
+aplicación. Los tres campos se leen sin eco. Pulsá Enter al terminar cada uno. Son datos de desarrollador,
+distintos de la cuenta de jugador. No los pegues en el chat, en un comando, en GitHub ni en la carpeta Ports.
+Si cambiás de credenciales, repetí el mismo comando.
+
+Para verificar la configuración, ejecutá ambos comandos con el juego y las descargas cerrados.
+
+```sh
+/storage/pocket-ui/pocket-ui --screenscraper-dev status
+/storage/pocket-ui/pocket-ui --screenscraper-dev check
+```
+
+**status** revisa el archivo local. **check** solicita la lista de sistemas por HTTPS a ScreenScraper y
+consume cuota. No envía juegos, rutas ni la cuenta del jugador. Solo confirma éxito cuando recibe una lista
+válida. Si falla, comprobá la conexión, la fecha y los datos registrados. Reiniciá Pocket UI, entrá en
+**Ajustes → Juegos → Carátulas y descargas → ScreenScraper** y elegí qué descargar. Desactivá SSH al terminar.
+
+Para eliminar los datos guardados, ejecutá `/storage/pocket-ui/pocket-ui --screenscraper-dev remove` y
+reiniciá Pocket UI. Hacelo antes de compartir la tarjeta o restaurar la versión original si no los vas a usar.
+El restaurador conserva la configuración privada. El archivo local
+`/storage/.config/pocket-ui-rental/screenscraper-dev` tiene permisos 0600 dentro de una carpeta 0700.
+Se guarda sin cifrar. Quien tenga acceso de administrador o pueda leer la tarjeta físicamente podría
+recuperarlo. No compartas copias de tu tarjeta configurada. Distribuí solo los ZIP limpios y su código fuente.
 
 ## Cómo jugar
 
@@ -92,8 +126,7 @@ Keep newer installations on their own versions.
   `python3 card.py "/path/to/card"` with Python 3.9+. The same layout on TrimUI and under `ports/pocket-ui`
   on dArkOS is experimental. Keep `rental-backup-1.0.1`. Run the same command with `--restore` to undo.
   Always eject safely.
-- The community build omits the ScreenScraper developer credentials and downloads. Local artwork stays in place.
-  Restore the original frontend for its ScreenScraper support and official app updates.
+- Restore the original frontend before official app updates. Local artwork stays in place.
   This development build leaves upstream signature checks in place.
   Both methods keep the existing core, system setup and saves. Restoring leaves the rental ledger on disk.
 
@@ -103,6 +136,20 @@ and **X** opens the return options. **Return history** lets you enable replay af
 uses Left/Right, **A** to save and **B** to cancel. Defaults are five offers per system, seven days, three active,
 three per visit, two of each genre and one per series where possible, and four cycles after abandoning.
 The regular library stays available. Keep the local `rentals-v1.json` private as it contains game paths and history.
+
+### Optional ScreenScraper setup on ROCKNIX
+
+Enable temporary SSH access in Settings and connect from a trusted computer using the SSH command on
+the handheld. Run `/storage/pocket-ui/pocket-ui --screenscraper-dev set` with no additional arguments.
+Enter the developer ID, developer password and registered software name in order. All input is hidden.
+Use the same command with `status` instead of `set` to check private storage, then `check` to request the
+system list over HTTPS. That request uses quota and sends no game data or player login. Restart Pocket UI
+and open **Settings → Games → Box art & downloads → ScreenScraper**. Turn off SSH after use.
+
+Use `remove` and restart before giving away a card. Restoration keeps the local file. This build uses
+`/storage/.config/pocket-ui-rental/screenscraper-dev` (0600 under 0700), outside the app's data folder.
+It is unencrypted and accessible to root and anyone with physical card access. A filesystem without private
+Unix permissions is unsuitable for this feature. Share clean packages and source only.
 
 ### Before calling a device tested
 
@@ -122,11 +169,12 @@ commands from the repository root. Use separate target directories so the two bi
 set -e
 unset POCKETUI_VERSION POCKETUI_SCREENSCRAPER_DEVID POCKETUI_SCREENSCRAPER_DEVPASSWORD POCKETUI_SCREENSCRAPER_SOFTNAME
 cargo test --locked --bin pocket-ui
-cargo test --locked --lib -- shelf:: i18n:: manual:: curator::
+cargo test --locked --lib -- screenscraper:: shelf:: i18n:: manual:: curator::
 cargo test --locked --test user_journeys -- rentals_keep_the_first_console
 cargo build --locked --bin pocket-ui
 python3 -I deploy/rental/test_install.py
 python3 -I deploy/rental/test_ui.py
+python3 -I deploy/rental/test_credentials.py
 python3 -I scripts/i18n-extract.py --check src/app_rentals.rs src/app_rentals/model.rs src/app_curator.rs
 out=$(mktemp -d)
 scripts/licence-files.sh "$out/licences"

@@ -321,6 +321,7 @@ src/save_history.rs	78	UNASSIGNED
 src/save_transfer.rs	7	save-transfer
 src/save_trouble.rs	4	save-trouble
 src/screenscraper.rs	6	unit:file_source_rule_screenscraper_login_index_and_state
+src/screenscraper/device.rs	6	unit:private_credential_file_rejects_partial_records_links_and_exposed_permissions
 src/screenscraper_disc.rs	4	UNASSIGNED
 src/screenscraper_facts.rs	1	UNASSIGNED
 src/screenscraper_manual.rs	7	UNASSIGNED

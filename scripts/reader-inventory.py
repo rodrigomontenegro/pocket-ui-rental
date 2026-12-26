@@ -161,6 +161,7 @@ UNIT_COVERAGE = {
     'android_first_start.rs': [('src/android_first_start.rs', 'file_source_rule_first_start_games_folders')],
     'romm.rs': [('src/romm_tests.rs', 'file_source_rule_romm_account_token_catalog_device_id_and_parts')],
     'romm_net.rs': [('src/romm_net.rs', 'file_source_rule_http_answers')],
+    'screenscraper/device.rs': [('src/screenscraper/device.rs', 'private_credential_file_rejects_partial_records_links_and_exposed_permissions')],
     'screenscraper.rs': [('src/screenscraper_tests.rs', 'file_source_rule_screenscraper_login_index_and_state')],
     # PortMaster games from the card: zips, port.json inside them, runtime files.
     'ports_card.rs': [('src/ports_card_tests.rs', 'file_source_rule_card_ports')],

@@ -13808,6 +13808,10 @@ fn main() {
     }
     #[cfg(target_os = "linux")]
     match std::env::args().nth(1).as_deref() {
+        Some("--screenscraper-dev") => {
+            let action = if std::env::args_os().count() == 3 { std::env::args().nth(2) } else { None };
+            std::process::exit(pocket_ui::screenscraper::device::cli(action.as_deref()));
+        }
         Some("--emulator-routes") => {
             if let Err(e) = app_emu_choice::route_check(None) {
                 eprintln!("emulator routes: {e}");
